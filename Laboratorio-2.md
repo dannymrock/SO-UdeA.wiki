@@ -112,3 +112,20 @@ int main()
 4. Si hay errores, volver al código y corregirlos. De lo contrario ejecute el programa. 
 
 > Nota: El codigo anterior tambien se encuentra disponible online en el siguiente [link](https://goo.gl/yjRZaZ)
+
+## 3. GCC con un poco mas de detalle
+
+El proceso de obtener un archivo ejecutable (entendible por la maquina) a partir de un archivo fuente (escrito en lenguaje de programacion y entendido por el programador) involucra 4 etapas (ver figura XXX) principalmente las cuales son:
+1. Pre-procesamiento.
+2. Compilacion.
+3. Ensamblado.
+4. Enlazado.
+
+En las secciones anterior, se llego a la obtencion del ejecutable directamente mediante la ejecución de un solo comando, sin embargo en esta parte se analizaran cada una de estas etapas y las opciones involucradas en la herramienta GCC asociadas.
+
+### 3.1. Pasos iniciales
+Codifique el siguiente programa empleando el editor de textos de su elección:
+```
+
+```
+
