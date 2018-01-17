@@ -97,4 +97,18 @@ Como  se muestra en la figura anterior, si la compilación esta buena, el result
 Figura XXX
 
 ### 2.2. Ejercicio de refuerzo
- 
+1. En el editor de textos (ojala vi o emacs) codifique el siguiente código fuente:
+``` 
+#include <stdio.h>
+
+int main()
+{
+    printf( "Mr. Anderson, welcome back!!!\n" )
+    return 0;
+}
+```  
+2. Guarde el archivo fuente en una ruta adecuada (por ejemplo, /home/<user>/SO/labs) con el nombre de hola_mundo.c
+3. Compile el programa usando GCC y los parámetros adecuados para generar un ejecutable llamado ejecutable.
+4. Si hay errores, volver al código y corregirlos. De lo contrario ejecute el programa. 
+
+> Nota: El codigo anterior tambien se encuentra disponible online en el siguiente [link](https://goo.gl/yjRZaZ)
