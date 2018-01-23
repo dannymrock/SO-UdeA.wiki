@@ -233,8 +233,12 @@ main:
         .ident  "GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-11)"
         .section        .note.GNU-stack,"",@progbits
 ```
-  
-  
+#### 3. Ensamblado
+El ensamblado transforma el programa escrito en lenguaje ensamblador a código objeto, un archivo binario en lenguaje de máquina ejecutable por el procesador. Para crear el código objeto se usa el comando gcc con la opcion ```-c``` así:
+```
+gcc -c archivoFuente <-o archivoResultante>
+```  
+El archivo objeto resultante tiene el mismo nombre que el archivo fuente pero su extensión es **.o**. La opción -o sigue siendo opcional y cumple los mismos propositos que los mencionados con anterioridad ()  
 
 
 
