@@ -238,7 +238,59 @@ El ensamblado transforma el programa escrito en lenguaje ensamblador a código o
 ```
 gcc -c archivoFuente <-o archivoResultante>
 ```  
-El archivo objeto resultante tiene el mismo nombre que el archivo fuente pero su extensión es **.o**. La opción -o sigue siendo opcional y cumple los mismos propositos que los mencionados con anterioridad ()  
+El archivo objeto resultante tiene el mismo nombre que el archivo fuente pero su extensión es **.o**. La opción -o sigue siendo opcional y cumple los mismos propositos que los mencionados con anterioridad (¿cuales?). Para el caso, el comando aplicado es:
+```
+gcc -c hello.c
+``` 
+El resultado de eeste comando será el archivo **hello.o** Puede verificarse el tipo de archivo usando el comando ```file hello.o``` tal y como se muestra a continuación:
+```
+file hello.o
+hello.o: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped
+``` 
+Como el archivo objeto generado en código binario el uso de editores de texto o comandos como cat no es apropiado. Para la visualización de archivos de este tipo se emplean programas como ```readelf``` o ```objdump```. A continuación se muestra el resultado de usar el comando ```objdump``` con las opciones ```-d``` y ```-h```:
+```
+objdump -d hello.o
+
+hello.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <main>:
+   0:   55                      push   %rbp
+   1:   48 89 e5                mov    %rsp,%rbp
+   4:   48 83 ec 20             sub    $0x20,%rsp
+   8:   89 7d ec                mov    %edi,-0x14(%rbp)
+   b:   48 89 75 e0             mov    %rsi,-0x20(%rbp)
+   f:   c7 45 f0 48 65 6c 6c    movl   $0x6c6c6548,-0x10(%rbp)
+  16:   c7 45 f4 6f 20 77 6f    movl   $0x6f77206f,-0xc(%rbp)
+  1d:   c7 45 f8 72 6c 64 21    movl   $0x21646c72,-0x8(%rbp)
+  24:   c7 45 fc 21 21 0a 00    movl   $0xa2121,-0x4(%rbp)
+  2b:   b8 00 00 00 00          mov    $0x0,%eax
+  30:   48 8d 55 f0             lea    -0x10(%rbp),%rdx
+  34:   48 89 d6                mov    %rdx,%rsi
+  37:   48 89 c7                mov    %rax,%rdi
+  3a:   b8 00 00 00 00          mov    $0x0,%eax
+  3f:   e8 00 00 00 00          callq  44 <main+0x44>
+  44:   b8 00 00 00 00          mov    $0x0,%eax
+  49:   c9                      leaveq
+  4a:   c3                      retq
+
+objdump -f hello.o
+
+hello.o:     file format elf64-x86-64
+architecture: i386:x86-64, flags 0x00000011:
+HAS_RELOC, HAS_SYMS
+start address 0x0000000000000000
+```
+### 4. Enlazado
+Existen funciones de C incluídas en nuestro código que se encuentran ya compiladas y ensambladas en bibliotecas existentes en el sistema por lo que se hace preciso vincular de algún modo el código binario de estas funciones a nuestro ejecutable. Dicha vinculación se lleva en la etapa de enlace siendo aqui donde se reúnen uno o más módulos en código objeto con el código existente en las bibliotecas. 
+
+Por ejemplo, en nuestro caso, el archivo **hello.c** emplea la funcion **printf** cuyo ejecutable hace parte de la libreria estandar de C (libc).
+
+
+
+El enlazador se denomina ld. El uso directo del enlazador ld es muy poco frecuente. En su lugar suele proveerse a gcc los códigos objeto directamente:
 
 
 
