@@ -121,11 +121,120 @@ El proceso de obtener un archivo ejecutable (entendible por la maquina) a partir
 3. Ensamblado.
 4. Enlazado.
 
-En las secciones anterior, se llego a la obtencion del ejecutable directamente mediante la ejecución de un solo comando, sin embargo en esta parte se analizaran cada una de estas etapas y las opciones involucradas en la herramienta GCC asociadas.
+figura XXX
+
+En las secciones anterior, se llego a la obtención del ejecutable directamente mediante la ejecución de un solo comando, sin embargo en esta parte se analizaran cada una de estas etapas y las opciones involucradas en la herramienta GCC asociadas. 
 
 ### 3.1. Pasos iniciales
 Codifique el siguiente programa empleando el editor de textos de su elección:
-```
 
 ```
+#include <stdio.h>
+
+#define TEST "Hello world!!!\n"
+
+/* Programa que imprime un mensaje en pantalla */
+int main(int argc, char *argv[])
+{
+  char str[] = TEST;
+  printf("%s",str);
+  return 0;
+}
+```
+
+### 3.2. Compilando el archivo por pasos
+A continuación se muestra el proceso de compilación por pasos y se resalta el archivo generado en cada uno de ellos.
+
+#### 1 Pre-procesado
+En esta etapa se interpretan las directivas al pre-procesador y elimina comentarios si los hay. En lo que respecta a las directivas del preprocesador, estas son sustituidas en el código por su valor en todos los lugares donde aparece su nombre.
+
+Las directivas del pre-procesador comienzan con #, permiten buenas prácticas de programación. Estas se usan principalmente para:
+* Inserción de contenido de un archivo en su programa:  ```#include```
+* Definición de macros para reemplazar una cadena por otra: ```#define```
+* Permite la compilación de partes de un programa (Escritura de código fuente para dos o más sistemas) :  ```#if```, ```#ifdef```, ```#else```, ```#endif```
+
+Para llevar a cabo el pre-procesado de un archivo fuente se ejecuta la opcion -E, de la siguiente manera:
+
+```
+gcc -E archivoFuente <-o archivoResultante>
+``` 
+La parte asociada con **-o** es opcional y si no se usa el resultado del preprocesamiento aparece en pantalla. Para nuestro caso se empleó colocó el nombre del archivo resultante con extensión .i así:
+```
+gcc -E hello.c -o hello.i
+``` 
+Despues de ejecutar el comando anterior es bueno verificar que este si se haya generado usando el comando ```ls```, si se desea ver su contenido se puede emplear cualquier editor de texto o los comandos ```cat``` o ```less```. Por ejemplo al ejecutar el comando ```cat hello.i``` el resultado es similar al siguiente:
+
+```
+# 1 "hello.c"
+# 1 "<built-in>"
+# 1 "<command-line>"
+# 1 "hello.c"
+# 1 "/usr/include/stdio.h" 1 3 4
+# 28 "/usr/include/stdio.h" 3 4
+# 1 "/usr/include/features.h" 1 3 4
+# 361 "/usr/include/features.h" 3 4
+# 1 "/usr/include/sys/cdefs.h" 1 3 4
+# 373 "/usr/include/sys/cdefs.h" 3 4
+# 1 "/usr/include/bits/wordsize.h" 1 3 4
+# 374 "/usr/include/sys/cdefs.h" 2 3 4
+# 362 "/usr/include/features.h" 2 3 4
+# 385 "/usr/include/features.h" 3 4
+# 1 "/usr/include/gnu/stubs.h" 1 3 4
+
+...
+
+# 2 "hello.c" 2
+
+
+int main(int argc, char *argv[])
+{
+  char str[] = "Hello world!!!\n";
+  printf("%s",str);
+  return 0;
+}
+```
+#### Preguntas:
+* ¿Que cambios nota en hello.i respecto a hello.c?
+
+#### 2. Compilación
+La compilación transforma el código C en el lenguaje ensamblador propio del procesador de nuestra máquina (Para conocer a información asociada al procesador de la maquina puede ejecutar el comando ```lscpu```).
+
+La compilación se lleva a cabo con la opción ```-S```. Para el caso, este comando lleva a cabo el preprocesado y la compilación, la única diferencia radica en que el archivo resultante del pre-procesamiento es eliminado dejando solo el archivo devuelto al compilar. El comando para hacer esta tarea se muestra a continuación:
+```
+gcc -S archivoFuente <-o archivoResultante>
+```
+Para el caso, tambien es opcional la opcion ```-o```; sin embargo, no es necesario su uso a menos que se quiera renombrar el archivo resultante. Por default, el resultado de la ejecucion de este comando (sin hacer uso de ```-o``` es un archivo resultante con el mismo nombre del archivo fuente pero con extencion .s). Para el caso, se ejecuto el comando de la siguiente manera:
+```
+gcc -S hello.c>
+```
+Si ejecuta el comando para listar los archivos de un directorio, podrá notar un nuevo archivo, ¿Cual es?. Para ver el contenido del archivo resultante, puede ejecutar el comando ```cat hello.s```, parte del resultado se muestra a continuación:
+```
+        .file   "hello.c"
+        .section        .rodata
+.LC0:
+        .string "%s"
+        .text
+.globl main
+        .type   main, @function
+main:
+.LFB0:
+        .cfi_startproc
+        pushq   %rbp
+        .cfi_def_cfa_offset 16
+        .cfi_offset 6, -16
+        movq    %rsp, %rbp
+        .cfi_def_cfa_register 6
+        subq    $32, %rsp
+        movl    %edi, -20(%rbp)
+        ...
+        .cfi_endproc
+.LFE0:
+        .size   main, .-main
+        .ident  "GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-11)"
+        .section        .note.GNU-stack,"",@progbits
+```
+  
+  
+
+
 
