@@ -34,16 +34,12 @@ Similarmente al caso del lenguaje java:
 |----------|--------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
 | Codigo   | 
              public class Hello {
-               public static void main (String args []) {
-                 System.out.println(“Hello world”);
-               }
+              
              } | 
 			 
                      #include
                      
                      int main(int argc, char *argv[]) {
-                       puts("Hello, World");
-                       return 0;
-               }
-              |
-| Enlace   |                                                                                                                    |      ddd                                                                                 |
+                     
+               }              |
+| Enlace   |      ddd                                |
