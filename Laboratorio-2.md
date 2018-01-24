@@ -356,3 +356,12 @@ A continuación mostramos algunas de las opciones más habituales al usar gcc (a
 | -g | Incluye en el binario información necesaria para utilizar un depurador posteriormente.|
 | -O <nivel> | Indica a gcc que utilice optimizaciones en el código. Los niveles posibles van desde 0 (no optimizar) hasta 3 (optimización máxima). Utilizar el optimizador aumenta el tiempo de compilación, pero suele generar ejecutables más rápidos.|
 | -E | Sólo realiza la fase del preprocesador, no compila, ni ensambla, ni enlaza.|
+| -S | Preprocesa y compila, pero no ensambla ni enlaza.|
+| -c | Preprocesa, compila y ensambla, pero no enlaza.|
+| -I <dir> | Especifica un directorio adicional donde gcc debe buscar los archivos de cabecera indicados en el código fuente.|
+| -L <dir> | Especifica un directorio adicional donde gcc debe buscar las librerías necesarias en el proceso de enlazado.|
+| -L <dir> | Especifica un directorio adicional donde gcc debe buscar las librerías necesarias en el proceso de enlazado.|
+| -l<library> | Especifica el nombre de una librería adicional que deberá ser utilizada en el proceso de enlazado.|
+
+La colección completa de modificadores a utilizar con gcc se encuentra en su página de manual, **man gcc**, o tambien si esta muy embalado puede llamar a nuestro santo favorito **google**.
+
