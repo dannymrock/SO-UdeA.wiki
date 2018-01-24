@@ -205,7 +205,7 @@ gcc -S archivoFuente <-o archivoResultante>
 ```
 Para el caso, tambien es opcional la opcion ```-o```; sin embargo, no es necesario su uso a menos que se quiera renombrar el archivo resultante. Por default, el resultado de la ejecucion de este comando (sin hacer uso de ```-o``` es un archivo resultante con el mismo nombre del archivo fuente pero con extencion .s). Para el caso, se ejecuto el comando de la siguiente manera:
 ```
-gcc -S hello.c>
+gcc -S hello.c
 ```
 Si ejecuta el comando para listar los archivos de un directorio, podrá notar un nuevo archivo, ¿Cual es?. Para ver el contenido del archivo resultante, puede ejecutar el comando ```cat hello.s```, parte del resultado se muestra a continuación:
 ```
@@ -284,13 +284,47 @@ HAS_RELOC, HAS_SYMS
 start address 0x0000000000000000
 ```
 ### 4. Enlazado
-Existen funciones de C incluídas en nuestro código que se encuentran ya compiladas y ensambladas en bibliotecas existentes en el sistema por lo que se hace preciso vincular de algún modo el código binario de estas funciones a nuestro ejecutable. Dicha vinculación se lleva en la etapa de enlace siendo aqui donde se reúnen uno o más módulos en código objeto con el código existente en las bibliotecas. 
+Existen funciones de C incluídas en nuestro código que se encuentran ya compiladas y ensambladas en bibliotecas existentes en el sistema por lo que se hace preciso vincular de algún modo el código binario de estas a nuestro ejecutable. Dicha vinculación se lleva en la etapa de enlazado, aquí, se reúnen uno o más módulos en código objeto con el código existente en las bibliotecas. 
 
-Por ejemplo, en nuestro caso, el archivo **hello.c** emplea la funcion **printf** cuyo ejecutable hace parte de la libreria estandar de C (libc).
+Por ejemplo, en nuestro caso, el archivo **hello.c** emplea la funcion **printf** cuyo ejecutable hace parte de la libreria estandar de C (libc) (Para conocer la ubicacion de esta se puede ejecutar el comando ``` gcc --print-file-name=libc.a```, ```gcc --print-file-name=libc.so``` o tambien con el comando ```locate```de la siguiente manera: ```locate libc.a``` o ```locate libc.so```).
 
+El enlazador se denomina **ld**. El uso directo del enlazador **ld** es muy poco frecuente. En su lugar suele proveerse a gcc los códigos objeto directamente siguiendo el siguiente formato:
 
+```
+gcc archivoObjeto <-o ejecutable>
+```
+Para nuestro caso el se ejecutaria el comando anterior de la siguiente manera:
+```
+gcc hello.o -o hello.out
+```
+Una vez se ejecuta el comando anterior, el resultado será el archivo ejecutable **hello.out**. Como en comandos anteriormente visto, el uso del parametro **-o** es opcional y cuando este no se emplea el archivo resultante tendrá el nombre de **a.out** (Pruebelo usted mismo).
 
-El enlazador se denomina ld. El uso directo del enlazador ld es muy poco frecuente. En su lugar suele proveerse a gcc los códigos objeto directamente:
+Una vez se tiene el ejecutable solo resta invocarlo, esto se hace de la siguiente manera:
+```
+ruta/nombreEjecutable
+```
+Para el caso como nuestro ejecutable es **hello.out** y estamos ubicados en el directorio en el cual este se encuentra el comando de ejecucion sería el siguiente:
+```
+./hello.out
+```
+El resultado de la ejecucion del comando anterior sera:
+```
+Hello world!!!
+``` 
 
+#### Repaso de los comandos anteriores
+La siguiente tabla resume los comandos aplicados anteriormente:
++------+-------------------+---------------------------------------------+---------------------------+------------------+
+| Paso | Accion            | Comando                                     | Ejemplo                   | Archivo generado |
++------+-------------------+---------------------------------------------+---------------------------+------------------+
+| 1    | Pre-procesamiento | gcc -E archivoFuente <-o archivoResultante> | gcc -E hello.c -o hello.i | hello.i          |
++------+-------------------+---------------------------------------------+---------------------------+------------------+
+| 2    | Compilacion       | gcc -S archivoFuente <-o archivoResultante> | gcc -S hello.c            | hello.s          |
++------+-------------------+---------------------------------------------+---------------------------+------------------+
+| 3    | Ensamblado        | gcc -c archivoFuente <-o archivoResultante> | gcc -c hello.c            | hello.o          |
++------+-------------------+---------------------------------------------+---------------------------+------------------+
+| 4    | Enlazado          | gcc archivoObjeto <-o ejecutable>           | gcc hello.o -o hello.out  | hello.out        |
++------+-------------------+---------------------------------------------+---------------------------+------------------+
+####
 
-
+####
