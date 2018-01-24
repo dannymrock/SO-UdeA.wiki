@@ -27,19 +27,25 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 ```
-Similarmente al caso del lenguaje java:
+Lenguaje java --> https://goo.gl/kKWUEg
 
+```java
+public class Hello {
+    public static void main(String[] args) {
+      System.out.println("Hello world");
+    }
+}
+```
 
-| Lenguaje | Java                                                                                                               | C                                                                                     |
-|----------|--------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
-| Codigo   | 
-             public class Hello {
-              
-             } | 
-			 
-                     #include
-                     
-                     int main(int argc, char *argv[]) {
-                     
-               }              |
-| Enlace   |      ddd                                |
+Lenguaje C --> https://goo.gl/9CKdbC
+
+```C
+#include <stdio.h>
+
+int main(int argc, char *argv[])
+{
+  printf("%s","Hello, World");
+  return 0;
+}
+
+```
