@@ -322,6 +322,16 @@ La siguiente tabla resume los comandos aplicados anteriormente:
 | 3    | Ensamblado        | gcc -c archivoFuente <-o archivoResultante> | gcc -c hello.c            | hello.o          |
 | 4    | Enlazado          | gcc archivoObjeto <-o ejecutable>           | gcc hello.o -o hello.out  | hello.out        |
 
-####
+#### Todo en un solo paso (generando como resultado solo el archivo ejecutable)
+Al principio de esta guia, se mostro como a partir del comando gcc se podia generar el ejecutable a partir del codigo objeto, a modo de repaso el comando es:
 
-####
+``` gcc archivoFuente –o nombreEjecutable ```
+
+Para este caso especifico se tiene lo siguiente:
+
+``` gcc hello.c –o hello.out ```
+
+Se restalta del comando anterior que este realiza de una vez todos los cuatro pasos anteriormente citados eliminando los archivos intermedios resultantes en el proceso (hello.i, hello.s, hello.o)
+
+#### Todo en un solo paso (generando el archivo ejecutable y dejando los archivos intermedios)
+Cuando se ejecuta el comando ```gcc``` con la opcion ```-save-temps```
