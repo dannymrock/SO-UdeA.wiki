@@ -365,3 +365,10 @@ A continuación mostramos algunas de las opciones más habituales al usar gcc (a
 
 La colección completa de modificadores a utilizar con gcc se encuentra en su página de manual, **man gcc**, o tambien si esta muy embalado puede llamar a nuestro santo favorito **google**.
 
+## 5. Enlaces de interes
+* https://www.thegeekstuff.com/2011/10/c-program-to-an-executable/
+* https://www.thegeekstuff.com/2011/10/c-program-to-an-executable/
+* https://www.ibm.com/developerworks/aix/library/au-unixtools.html
+* https://jlospinoso.github.io/developing/software/software%20engineering/reverse%20engineering/assembly/2015/03/06/reversing-with-ida.html
+* https://www.perspectiverisk.com/intro-to-basic-disassembly-reverse-engineering/
+* https://www.thegeekstuff.com/2012/03/linux-nm-command/
