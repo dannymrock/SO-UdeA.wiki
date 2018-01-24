@@ -29,28 +29,22 @@ int main(int argc, char *argv[]) {
 ```
 Similarmente al caso del lenguaje java:
 
-<table>
- <tr>
-    <th>java</th>
-    <th>C</th>
-  </tr>
-  <tr>
-    <td>public class Hello
-{
-   public static void main (String args []) {
-      System.out.println
-      (“Hello world”);
-   }
-}
-</td>
-    <td>#include <stdio.h>
-int main(int argc, char *argv[])
-{
-  puts(“Hello, World”);
-  return 0;
-}
-</td>
-  </tr>
-</table>
+| Lenguaje | Java                                                                                                               | C                                                                                     |
+|----------|--------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
+| Codigo   | ```java 
+             public class Hello {
+               public static void main (String args []) {
+                 System.out.println(“Hello world”);
+               }
+             } ``` | ```C
+                     #include
+                     
+                     int main(int argc, char *argv[]) {
+                       puts("Hello, World");
+                       return 0;}
+               ```
+             |
+| Enlace   |                                                                                                                    |                                                                                       |
+
 
 
