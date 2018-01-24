@@ -311,6 +311,7 @@ El resultado de la ejecucion del comando anterior sera:
 ```
 Hello world!!!
 ``` 
+Para visualizar la estructura de del ejecutable se utilizan comandos como ```objdump```, ```readelf``` o ```nm``` (algunos ya mencionados), la interpretación de los resultados arrojados por comandos como estos es de vital importancia para hacer tareas de ingeniería inversa.
 
 #### Repaso de los comandos anteriores
 La siguiente tabla resume los comandos aplicados anteriormente:
@@ -334,4 +335,24 @@ Para este caso especifico se tiene lo siguiente:
 Se restalta del comando anterior que este realiza de una vez todos los cuatro pasos anteriormente citados eliminando los archivos intermedios resultantes en el proceso (hello.i, hello.s, hello.o)
 
 #### Todo en un solo paso (generando el archivo ejecutable y dejando los archivos intermedios)
-Cuando se ejecuta el comando ```gcc``` con la opcion ```-save-temps```
+Cuando se ejecuta el comando ```gcc``` con la opcion ```-save-temps``` los archivos intermedios resultantes de cada uno de los pasos no son eliminados, la forma como se ejecuta este comando es la siguiente:
+
+``` gcc -save-temps archivoFuente <–o nombreEjecutable>```
+
+Para nuestro caso especifico el comando sera:
+
+``` gcc -save-temps hello.c –o hello.out ```
+
+Si se verifica la lista de archivos con el comando ls (teniendo previamente que solo existia en el directorio actual el archivo fuente) el resultado sera el archivo ejecutable junto con los archivos intermedios resultantes de cada procedimiento seguido.
+
+## 4. Otras opciones con el gcc
+A continuación mostramos algunas de las opciones más habituales al usar gcc (algunas ya vistas):
+
+| Opcion | Descripción            |
+|------|-------------------|
+| -help | Indica a gcc que muestre su salida de ayuda (muy reducida).|
+| -o <file> | El archivo ejecutable generado por gcc es por defecto a.out. Mediante este modificador, le especificamos el nombre del ejecutable.|
+| -Wall | No omite la detección de ningún warning. Por defecto, gcc omite una colección de warnings  "poco importantes".|
+| -g | Incluye en el binario información necesaria para utilizar un depurador posteriormente.|
+| -O <nivel> | Indica a gcc que utilice optimizaciones en el código. Los niveles posibles van desde 0 (no optimizar) hasta 3 (optimización máxima). Utilizar el optimizador aumenta el tiempo de compilación, pero suele generar ejecutables más rápidos.|
+| -E | Sólo realiza la fase del preprocesador, no compila, ni ensambla, ni enlaza.|
