@@ -36,15 +36,17 @@ Similarmente al caso del lenguaje java:
                public static void main (String args []) {
                  System.out.println(“Hello world”);
                }
-             } ``` | ```C
+             } ``` 
+             | ```C
                      #include
                      
                      int main(int argc, char *argv[]) {
                        puts("Hello, World");
-                       return 0;}
+                       return 0;
+               }
                ```
              |
-| Enlace   |                                                                                                                    |                                                                                       |
+| Enlace   |                                                                                                                    |      ddd                                                                                 |ddd
 
 
 
