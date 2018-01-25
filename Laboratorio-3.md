@@ -49,3 +49,19 @@ int main(int argc, char *argv[])
 }
 
 ```
+
+| Tipo de dato                                | Tamaño (en bytes) | Rango                     | Especificador de formato |
+|---------------------------------------------|-------------------|---------------------------|--------------------------|
+| short (short int)                           | 2                 | -32768 to 32767           | %hd                      |
+| unsigned short (unsigned short int)         | 2                 | 0 to 65535                | %hu                      |
+| unsigned (unsigned int)                     | 4                 | 0 to 4294967295           | %u                       |
+| int                                         | 4                 | 2147483648 to 2147483647  | %d                       |
+| long (long int)                             | 4                 | 2147483648 to 2147483647  | %ld                      |
+| unsigned long (unsigned long int)           | 4                 | 0 to 4294967295           | %lu                      |
+| long long (long long int)                   | 8                 | -(2^63) to (2^63)-1       | %lld                     |
+| unsigned long long (unsigned long long int) | 8                 | 0 to 18446744073709551615 | %llu                     |
+| char (signed char)                          | 1                 | -128 to 127               | %c                       |
+| unsigned char                               | 1                 | 0 to 255                  | %c                       |
+| float                                       | 4                 |                           | %f                       |
+| double                                      | 8                 |                           | %lf                      |
+| long double                                 | 12                |                           | %Lf                      |
