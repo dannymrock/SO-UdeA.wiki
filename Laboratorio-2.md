@@ -1,12 +1,12 @@
-# Manejo basico del GNU Compiler Collection (GCC)
+# Manejo básico del GNU Compiler Collection (GCC)
 
 > **Objetivos**
 > * Abordar el manejo del GCC como herramienta para la compilación de código en lenguaje de programación C.
 
 ## 1. Aspectos generales sobre el GCC
-GCC es un compilador rápido, muy flexible, y riguroso con el estándar de C ANSI. Como ejemplo de sus múltiples virtudes, diremos que gcc puede funcionar como compilador cruzado para un gran número de arquitecturas distintas. GCC no proporciona un entorno de desarrollo (IDE), es solo una herramienta que se utiliza en el proceso de creación de un programa. GCC se encarga de realizar el preprocesado del código, la compilación, y el enlazado. Dicho de otra manera, nosotros proporcionamos a GCC nuestro código fuente en el lenguaje de programación C, y él nos devuelve un archivo binario compilado para nuestra arquitectura.
+GCC es un compilador rápido, muy flexible, y riguroso con el estándar de C ANSI. Como ejemplo de sus múltiples virtudes, diremos que gcc puede funcionar como compilador cruzado para un gran número de arquitecturas distintas. GCC no proporciona un entorno de desarrollo (IDE), es sólo una herramienta que se utiliza en el proceso de creación de un programa. GCC se encarga de realizar el preprocesado del código, la compilación, y el enlazado. Dicho de otra manera, nosotros proporcionamos a GCC nuestro código fuente en el lenguaje de programación C, y él nos devuelve un archivo binario compilado para nuestra arquitectura.
 
-## 2. Manejo basico del GCC
+## 2. Manejo básico del GCC
 
 ### 2.1. Elementos necesarios
 Para compilar un programa se necesitan 3 elementos principalmente. En nuestro caso:
@@ -15,7 +15,7 @@ Para compilar un programa se necesitan 3 elementos principalmente. En nuestro ca
 * **Un Editor de textos o entorno de desarrollo (IDE)**: Dentro de Linux un editor muy empleado es el Gedit, aunque también se pueden trabajar con editores de consola como el **nano**, el **pico**, el **vi**, o incluso otros más poderosos como el **Emacs**. En lo que respecta a los entornos de desarrollo (IDEs) la ventaja de estos es que integran en un ambiente amigable las tareas de edición de código y compilación, dentro de los más comunes encontramos el Eclipse, el Netbeans, el Dev-C++ o el Geany entre otros.
 
 ### 2.2. Compilando el primer programa
-A continuación se muestran los pasos que debe seguir para compilar programas, le recomendamos los siga en su equipo ya que este proceso será continuamente repetido cada vez que usted codifique un nuevo programa; si no tiene un equipo con linux por el momento, siga los pasos en un emulador de terminal online como el propuesto en el siguiente [enlace](https://www.tutorialspoint.com/unix_terminal_online.php) y emplee como editor de texto el **vi**. Una guia de comandos comunes para el vi se puede encontrar en la siguiente [tabla](https://free-electrons.com/doc/legacy/command-line/vi_memento.pdf), lo animamos a trabajar en lo que resta del curso con este o cualquier editor en modo texto, verá que es mucho mejor que un editor de texto una vez se alcance la practica necesaria. 
+A continuación se muestran los pasos que debe seguir para compilar programas, le recomendamos los siga en su equipo ya que este proceso será continuamente repetido cada vez que usted codifique un nuevo programa; si no tiene un equipo con linux por el momento, siga los pasos en un emulador de terminal online como el propuesto en el siguiente [enlace](https://www.tutorialspoint.com/unix_terminal_online.php) y emplee como editor de texto el **vi**. Una guía de comandos comunes para el vi se puede encontrar en la siguiente [tabla](https://free-electrons.com/doc/legacy/command-line/vi_memento.pdf), lo animamos a trabajar en lo que resta del curso con este o cualquier editor en modo texto, verá que es mucho mejor que un editor de texto una vez se alcance la práctica necesaria. 
 
 A continuación se muestra el proceso que se sigue para codificar un programa (suponiendo que vamos a usar como editor grafico el gedit):
 
@@ -64,7 +64,7 @@ La siguiente figura muestra el anterior codigo codificado en gedit.
 
 figura XXX
 
-Después de que el programa se editó se verifica que si se halla guardado en el directorio de trabajo con el comando **ls** tal y como se muestra en la siguiente figura: 
+Después de que el programa se editó, se verifica que si se halla guardado en el directorio de trabajo con el comando **ls** tal y como se muestra en la siguiente figura: 
 
 figura XXX
 
@@ -86,7 +86,7 @@ En la siguiente figura se muestra el empleo de este comando en nuestro caso part
 
 Figura XXX
 
-A veces suele ser común que el programa en cuestión tenga errores de sintaxis, en cuyo caso el compilador los muestra y no genera el ejecutable hasta que todos hayan sido corregidos; de este modo, si hay un error, de debe corregir en el editor, por el contrario, si todo está bien entonces el compilador arrojara el ejecutable.
+A veces suele ser común que el programa en cuestión tenga errores de sintaxis, en cuyo caso el compilador los muestra y no genera el ejecutable hasta que todos hayan sido corregidos; de este modo, si hay un error, se debe corregir en el editor, por el contrario, si todo está bien entonces el compilador generará el ejecutable.
 
 Figura XXX
 
@@ -113,17 +113,17 @@ int main()
 
 > Nota: El codigo anterior tambien se encuentra disponible online en el siguiente [link](https://goo.gl/yjRZaZ)
 
-## 3. GCC con un poco mas de detalle
+## 3. GCC con un poco más de detalle
 
-El proceso de obtener un archivo ejecutable (entendible por la maquina) a partir de un archivo fuente (escrito en lenguaje de programacion y entendido por el programador) involucra 4 etapas (ver figura XXX) principalmente las cuales son:
+El proceso de obtener un archivo ejecutable (entendible por la máquina) a partir de un archivo fuente (escrito en lenguaje de programación y entendido por el programador) involucra 4 etapas (ver figura XXX), las cuales son principalmente:
 1. Pre-procesamiento.
-2. Compilacion.
+2. Compilación.
 3. Ensamblado.
 4. Enlazado.
 
 figura XXX
 
-En las secciones anterior, se llego a la obtención del ejecutable directamente mediante la ejecución de un solo comando, sin embargo en esta parte se analizaran cada una de estas etapas y las opciones involucradas en la herramienta GCC asociadas. 
+En las seccion anterior, se llegó a la obtención del ejecutable directamente mediante la ejecución de un solo comando, sin embargo en esta parte se analizaán cada una de estas etapas y las opciones involucradas en la herramienta GCC asociadas. 
 
 ### 3.1. Pasos iniciales
 Codifique el siguiente programa empleando el editor de textos de su elección:
@@ -146,7 +146,7 @@ int main(int argc, char *argv[])
 A continuación se muestra el proceso de compilación por pasos y se resalta el archivo generado en cada uno de ellos.
 
 #### 1 Pre-procesado
-En esta etapa se interpretan las directivas al pre-procesador y elimina comentarios si los hay. En lo que respecta a las directivas del preprocesador, estas son sustituidas en el código por su valor en todos los lugares donde aparece su nombre.
+En esta etapa se interpretan las directivas al pre-procesador y se eliminan comentarios si los hay. En lo que respecta a las directivas del preprocesador, estas son sustituidas en el código por su valor en todos los lugares donde aparece su nombre.
 
 Las directivas del pre-procesador comienzan con #, permiten buenas prácticas de programación. Estas se usan principalmente para:
 * Inserción de contenido de un archivo en su programa:  ```#include```
@@ -158,11 +158,11 @@ Para llevar a cabo el pre-procesado de un archivo fuente se ejecuta la opcion -E
 ```
 gcc -E archivoFuente <-o archivoResultante>
 ``` 
-La parte asociada con **-o** es opcional y si no se usa el resultado del preprocesamiento aparece en pantalla. Para nuestro caso se empleó colocó el nombre del archivo resultante con extensión .i así:
+La parte asociada con **-o** es opcional y si no se usa el resultado del preprocesamiento aparece en pantalla. Para nuestro caso se empleó el nombre del archivo resultante con extensión .i así:
 ```
 gcc -E hello.c -o hello.i
 ``` 
-Despues de ejecutar el comando anterior es bueno verificar que este si se haya generado usando el comando ```ls```, si se desea ver su contenido se puede emplear cualquier editor de texto o los comandos ```cat``` o ```less```. Por ejemplo al ejecutar el comando ```cat hello.i``` el resultado es similar al siguiente:
+Después de ejecutar el comando anterior es bueno verificar que el archivo si se haya generado usando el comando ```ls```, si se desea ver su contenido se puede emplear cualquier editor de texto o los comandos ```cat``` o ```less```. Por ejemplo al ejecutar el comando ```cat hello.i``` el resultado es similar al siguiente:
 
 ```
 # 1 "hello.c"
@@ -194,20 +194,20 @@ int main(int argc, char *argv[])
 }
 ```
 #### Preguntas:
-* ¿Que cambios nota en hello.i respecto a hello.c?
+* ¿Qué cambios nota en hello.i respecto a hello.c?
 
 #### 2. Compilación
-La compilación transforma el código C en el lenguaje ensamblador propio del procesador de nuestra máquina (Para conocer a información asociada al procesador de la maquina puede ejecutar el comando ```lscpu```).
+La compilación transforma el código C en el lenguaje ensamblador propio del procesador de nuestra máquina (para conocer la información asociada al procesador de la máquina puede ejecutar el comando ```lscpu```).
 
 La compilación se lleva a cabo con la opción ```-S```. Para el caso, este comando lleva a cabo el preprocesado y la compilación, la única diferencia radica en que el archivo resultante del pre-procesamiento es eliminado dejando solo el archivo devuelto al compilar. El comando para hacer esta tarea se muestra a continuación:
 ```
 gcc -S archivoFuente <-o archivoResultante>
 ```
-Para el caso, tambien es opcional la opcion ```-o```; sin embargo, no es necesario su uso a menos que se quiera renombrar el archivo resultante. Por default, el resultado de la ejecucion de este comando (sin hacer uso de ```-o``` es un archivo resultante con el mismo nombre del archivo fuente pero con extencion .s). Para el caso, se ejecuto el comando de la siguiente manera:
+Para el caso, también es opcional la opción ```-o```; sin embargo, no es necesario su uso a menos que se quiera renombrar el archivo resultante. Por defecto, el resultado de la ejecución de este comando (sin hacer uso de ```-o``` es un archivo resultante con el mismo nombre del archivo fuente pero con extencion .s). Para el caso, se ejecutó el comando de la siguiente manera:
 ```
 gcc -S hello.c
 ```
-Si ejecuta el comando para listar los archivos de un directorio, podrá notar un nuevo archivo, ¿Cual es?. Para ver el contenido del archivo resultante, puede ejecutar el comando ```cat hello.s```, parte del resultado se muestra a continuación:
+Si ejecuta el comando para listar los archivos de un directorio podrá notar un nuevo archivo, ¿Cuál es?. Para ver el contenido del archivo resultante, puede ejecutar el comando ```cat hello.s```, parte del resultado se muestra a continuación:
 ```
         .file   "hello.c"
         .section        .rodata
@@ -234,15 +234,15 @@ main:
         .section        .note.GNU-stack,"",@progbits
 ```
 #### 3. Ensamblado
-El ensamblado transforma el programa escrito en lenguaje ensamblador a código objeto, un archivo binario en lenguaje de máquina ejecutable por el procesador. Para crear el código objeto se usa el comando gcc con la opcion ```-c``` así:
+El ensamblado transforma el programa escrito en lenguaje ensamblador a código objeto, un archivo binario en lenguaje de máquina ejecutable por el procesador. Para crear el código objeto se usa el comando gcc con la opción ```-c``` así:
 ```
 gcc -c archivoFuente <-o archivoResultante>
 ```  
-El archivo objeto resultante tiene el mismo nombre que el archivo fuente pero su extensión es **.o**. La opción -o sigue siendo opcional y cumple los mismos propositos que los mencionados con anterioridad (¿cuales?). Para el caso, el comando aplicado es:
+El archivo objeto resultante tiene el mismo nombre que el archivo fuente pero su extensión es **.o**. La opción -o sigue siendo opcional y cumple los mismos propositos que los mencionados con anterioridad (¿cuáles?). Para el caso, el comando aplicado es:
 ```
 gcc -c hello.c
 ``` 
-El resultado de eeste comando será el archivo **hello.o** Puede verificarse el tipo de archivo usando el comando ```file hello.o``` tal y como se muestra a continuación:
+El resultado de este comando será el archivo **hello.o** Puede verificarse el tipo de archivo usando el comando ```file hello.o``` tal y como se muestra a continuación:
 ```
 file hello.o
 hello.o: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped
@@ -284,66 +284,66 @@ HAS_RELOC, HAS_SYMS
 start address 0x0000000000000000
 ```
 ### 4. Enlazado
-Existen funciones de C incluídas en nuestro código que se encuentran ya compiladas y ensambladas en bibliotecas existentes en el sistema por lo que se hace preciso vincular de algún modo el código binario de estas a nuestro ejecutable. Dicha vinculación se lleva en la etapa de enlazado, aquí, se reúnen uno o más módulos en código objeto con el código existente en las bibliotecas. 
+Existen funciones de C incluídas en nuestro código que se encuentran ya compiladas y ensambladas en bibliotecas existentes en el sistema, por lo que se hace preciso vincular de algún modo el código binario de éstas a nuestro ejecutable. Dicha vinculación se lleva en la etapa de enlazado, aquí se reúnen uno o más módulos en código objeto con el código existente en las bibliotecas. 
 
-Por ejemplo, en nuestro caso, el archivo **hello.c** emplea la funcion **printf** cuyo ejecutable hace parte de la libreria estandar de C (libc) (Para conocer la ubicacion de esta se puede ejecutar el comando ``` gcc --print-file-name=libc.a```, ```gcc --print-file-name=libc.so``` o tambien con el comando ```locate```de la siguiente manera: ```locate libc.a``` o ```locate libc.so```).
+Por ejemplo, en nuestro caso, el archivo **hello.c** emplea la funcion **printf** cuyo ejecutable hace parte de la libreria estandar de C (libc) (Para conocer la ubicacion de esta librería se puede ejecutar el comando ``` gcc --print-file-name=libc.a```, ```gcc --print-file-name=libc.so``` o también con el comando ```locate```de la siguiente manera: ```locate libc.a``` o ```locate libc.so```).
 
-El enlazador se denomina **ld**. El uso directo del enlazador **ld** es muy poco frecuente. En su lugar suele proveerse a gcc los códigos objeto directamente siguiendo el siguiente formato:
+El enlazador se denomina **ld**. El uso directo del enlazador **ld** es muy poco frecuente. En su lugar suele proveerse a gcc los códigos objeto directamente con el siguiente formato:
 
 ```
 gcc archivoObjeto <-o ejecutable>
 ```
-Para nuestro caso el se ejecutaria el comando anterior de la siguiente manera:
+Para nuestro caso, se ejecutaría el comando anterior de la siguiente manera:
 ```
 gcc hello.o -o hello.out
 ```
-Una vez se ejecuta el comando anterior, el resultado será el archivo ejecutable **hello.out**. Como en comandos anteriormente visto, el uso del parametro **-o** es opcional y cuando este no se emplea el archivo resultante tendrá el nombre de **a.out** (Pruebelo usted mismo).
+Una vez se ejecuta el comando anterior, el resultado será el archivo ejecutable **hello.out**. Como se vió anteriormente, el uso del parametro **-o** es opcional y cuando éste no se emplea, el archivo resultante tendrá el nombre de **a.out** (pruébelo usted mismo).
 
 Una vez se tiene el ejecutable solo resta invocarlo, esto se hace de la siguiente manera:
 ```
 ruta/nombreEjecutable
 ```
-Para el caso como nuestro ejecutable es **hello.out** y estamos ubicados en el directorio en el cual este se encuentra el comando de ejecucion sería el siguiente:
+Para nuestro caso, como el ejecutable es **hello.out** y estamos ubicados en el directorio en el cual éste se encuentra el comando de ejecución sería el siguiente:
 ```
 ./hello.out
 ```
-El resultado de la ejecucion del comando anterior sera:
+El resultado de la ejecución del comando anterior será:
 ```
 Hello world!!!
 ``` 
-Para visualizar la estructura de del ejecutable se utilizan comandos como ```objdump```, ```readelf``` o ```nm``` (algunos ya mencionados), la interpretación de los resultados arrojados por comandos como estos es de vital importancia para hacer tareas de ingeniería inversa.
+Para visualizar la estructura del ejecutable se utilizan comandos como ```objdump```, ```readelf``` o ```nm``` (algunos ya mencionados), la interpretación de los resultados arrojados por comandos como estos es de vital importancia para hacer tareas de ingeniería inversa.
 
 #### Repaso de los comandos anteriores
 La siguiente tabla resume los comandos aplicados anteriormente:
 
-| Paso | Accion            | Comando                                     | Ejemplo                   | Archivo generado |
+| Paso | Acción            | Comando                                     | Ejemplo                   | Archivo generado |
 |------|-------------------|---------------------------------------------|---------------------------|------------------|
 | 1    | Pre-procesamiento | gcc -E archivoFuente <-o archivoResultante> | gcc -E hello.c -o hello.i | hello.i          |
-| 2    | Compilacion       | gcc -S archivoFuente <-o archivoResultante> | gcc -S hello.c            | hello.s          |
+| 2    | Compilación       | gcc -S archivoFuente <-o archivoResultante> | gcc -S hello.c            | hello.s          |
 | 3    | Ensamblado        | gcc -c archivoFuente <-o archivoResultante> | gcc -c hello.c            | hello.o          |
 | 4    | Enlazado          | gcc archivoObjeto <-o ejecutable>           | gcc hello.o -o hello.out  | hello.out        |
 
 #### Todo en un solo paso (generando como resultado solo el archivo ejecutable)
-Al principio de esta guia, se mostro como a partir del comando gcc se podia generar el ejecutable a partir del codigo objeto, a modo de repaso el comando es:
+Al principio de esta guía, se mostró como a partir del comando gcc se podía generar el ejecutable a partir del codigo objeto, a modo de repaso el comando es: ///Danny: Revisar redacción, no entendí
 
 ``` gcc archivoFuente –o nombreEjecutable ```
 
-Para este caso especifico se tiene lo siguiente:
+Para este caso específico se tiene lo siguiente:
 
 ``` gcc hello.c –o hello.out ```
 
-Se restalta del comando anterior que este realiza de una vez todos los cuatro pasos anteriormente citados eliminando los archivos intermedios resultantes en el proceso (hello.i, hello.s, hello.o)
+Es de notar que el comando anterior realiza de una vez todos los cuatro pasos anteriormente citados eliminando los archivos intermedios resultantes en el proceso (hello.i, hello.s, hello.o)
 
 #### Todo en un solo paso (generando el archivo ejecutable y dejando los archivos intermedios)
-Cuando se ejecuta el comando ```gcc``` con la opcion ```-save-temps``` los archivos intermedios resultantes de cada uno de los pasos no son eliminados, la forma como se ejecuta este comando es la siguiente:
+Cuando se ejecuta el comando ```gcc``` con la opción ```-save-temps``` los archivos intermedios resultantes de cada uno de los pasos no son eliminados, la forma como se ejecuta este comando es la siguiente:
 
 ``` gcc -save-temps archivoFuente <–o nombreEjecutable>```
 
-Para nuestro caso especifico el comando sera:
+Para nuestro caso específico el comando será:
 
 ``` gcc -save-temps hello.c –o hello.out ```
 
-Si se verifica la lista de archivos con el comando ls (teniendo previamente que solo existia en el directorio actual el archivo fuente) el resultado sera el archivo ejecutable junto con los archivos intermedios resultantes de cada procedimiento seguido.
+Si se verifica la lista de archivos con el comando ls (suponiendo que solo existe el archivo fuente en el directorio actual) el resultado será el archivo ejecutable junto con los archivos intermedios resultantes de cada etapa.
 
 ## 4. Otras opciones con el gcc
 A continuación mostramos algunas de las opciones más habituales al usar gcc (algunas ya vistas):
@@ -363,7 +363,7 @@ A continuación mostramos algunas de las opciones más habituales al usar gcc (a
 | -L <dir> | Especifica un directorio adicional donde gcc debe buscar las librerías necesarias en el proceso de enlazado.|
 | -l<library> | Especifica el nombre de una librería adicional que deberá ser utilizada en el proceso de enlazado.|
 
-La colección completa de modificadores a utilizar con gcc se encuentra en su página de manual, **man gcc**, o tambien si esta muy embalado puede llamar a nuestro santo favorito **google**.
+La colección completa de modificadores a utilizar con gcc se encuentra en su página de manual, **man gcc**, o también si esta muy embalado puede llamar a nuestro santo favorito **google**.
 
 ## 5. Enlaces de interes
 * https://www.thegeekstuff.com/2011/10/c-program-to-an-executable/
