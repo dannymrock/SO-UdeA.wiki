@@ -5,29 +5,45 @@
 > * Conocer la estructura de un programa en C.
 > * Introducir el uso de las funciones y establecer cómo se realiza el paso de parámetros a funciones.
 
+##1. Formato tipico de un programa en C
+En su forma mas basica un programa en C tiene la siguiente estructura:
 
 ```C
-/* Librerias */
+/** Directivas del preprocesador */
+// Librerias 
 #include <libreriaSistema>
 #include "libreriaUsuario"
 
-/* Macros y define*/
+// Macros y constantes con define
 #define CTE VALOR_CTE
 
 /* Variables globales*/
-tipo varG1, varG2, ...;
+tipo1 varG1_1, varG2_1, ...;
+tipo2 varG1_2, varG2_2, ...;
+...
 
+/* Funcion principal (Primera en ser llamada)*/
 int main(int argc, char *argv[]) {
-  /* Variables locales */
-  tipo varL1, varL2, ...;
-  /* Instrucciones */
+  /** Variables locales */
+  tipo1 varL1_1, varL2_1, ...;
+  tipo2 varL1_2, varL2_2, ...;
+  ...
+  /** Instrucciones */
   ...
   codigo
   ...
   return 0;
 }
 ```
-Lenguaje java --> https://goo.gl/kKWUEg
+Como se puede notar, la forma es similar que la que se emplea en cualquier otro lenguaje. A continuacion se va a mostrar con un breve ejemplo un caso de aplicacion de la plantilla anterior.
+
+#### Ejemplo:
+Hacer un programa que despliegue **Hello world** en pantalla:
+1. Empleando java
+2. Empleando C
+
+**Solucion**
+1. **Empleando java**: a continuacion se muestra el codigo solucion en java:
 
 ```java
 public class Hello {
@@ -36,9 +52,9 @@ public class Hello {
     }
 }
 ```
+En [Solucion java](https://goo.gl/kKWUEg) se encuentra el codigo anterior online anteriormente mostrado
 
-Lenguaje C --> https://goo.gl/9CKdbC
-
+2. **Empleando C**: en el enlace [solucion en C](https://goo.gl/9CKdbC) esta el codigo C que implementa lo solicitado:
 ```C
 #include <stdio.h>
 
@@ -49,6 +65,16 @@ int main(int argc, char *argv[])
 }
 
 ```
+##1. Tipos de Datos
+
+
+Lenguaje java --> https://goo.gl/kKWUEg
+
+
+
+Lenguaje C --> https://goo.gl/9CKdbC
+
+
 
 https://www.geeksforgeeks.org/data-types-in-c/
 
