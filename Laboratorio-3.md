@@ -467,7 +467,8 @@ Hacer un programa que solicite un numero de tal manera que si este es negativo m
 /*
  * Name         : ejemploX.c
  * Author       : SO UdeA
- * Description  : Ejercicio que suma una numero determinado de numeros enteros hasta que el usuario ingresa 9999
+ * Description  : Ejercicio pide varios numeros positivos hasta que el usuario ingresa un numero negativo, el programa se 
+                  minimo una vez.
  * Compilation  : gcc -Wall ejemploX.c -o ejemploX
  * Execution    : ./ejemploX
 */
