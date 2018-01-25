@@ -183,8 +183,8 @@ Si lo ve necesario puede ayudarse del código que se encuentra en siguiente [pá
 ## 5. Sentencias de Control
 Las Instrucciones de control en C son similares a las de Java. A continuación se describe la estructura y se muestan algunos ejemplos:
 
-### Estructura condicional 
-#### Estructura if/else if/else
+### 5.1 Estructura condicional 
+#### 5.1.1. Estructura if/else if/else
 ```C
 if(condicion1) {
   instrucciones_condicion_1_verdadero;
@@ -261,25 +261,24 @@ int main() {
 ```
 Compile y corra el programa.
 
-#### Estructura switch
+#### 5.1.2. Estructura switch
 ```C
 switch(selector) {
   case valor_1:
     instrucciones_1;
     ...
-    break;
+    <break;>
   case valor_2:
     instrucciones_2;
     ...
-    break;
+    <break;>
   case valor_N:
     instrucciones_N;
     ...
-    break;
+    <break;>
   default:
     instrucciones_default;
     ...
-    break;
 }
 ```
 #### Ejemplo
@@ -378,7 +377,47 @@ int main() {
   return 0;
 }
 ```
+### 5.2 Ciclos
+#### 5.1.1. Estructura 
+```C
+for(expresion_inicializacion; expresion_test; expression_modificacion){
+  instrucciones;
+  ...
+}
+```
+#### Ejemplo
+Escriba un programa que sume una secuencia de enteros. Suponga que el primer entero que se lee especifica el número de valores que faltan por introducir. Su programa deberá leer un solo valor por instrucción de entrada. Una secuencia de entrada típica podría ser:
 
+```
+5 100 200 300 400 500
+```
+Donde 5 indica que deben sumarse los siguientes 5 valores.
+
+```C
+/*
+ * Name         : ejemploX.c
+ * Author       : SO UdeA
+ * Description  : Ejercicio que suma una numero determinado de numeros enteros
+ * Compilation  : gcc -Wall ejemploX.c -o ejemploX
+ * Execution    : ./ejemploX
+*/
+#include <stdio.h>
+
+int main() {
+  int N;   // Cantidad de numeros
+  int num; // Numero a leer
+  int i;   // i-esimo numero
+  sum = 0; // Suma de los numeros
+  printf("Ingrese la cantidad de numeros a sumar: ");
+  scanf("%d",&N);
+  for(i = 0; i < N; i++) {
+    scanf("%d",&num);
+    sum += num;
+  }
+  printf("\n La suma es: %d\n",num);
+  return 0;
+}
+```
 
 ## 6. Funciones
 
