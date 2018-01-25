@@ -5,7 +5,7 @@
 > * Conocer la estructura de un programa en C.
 > * Introducir el uso de las funciones y establecer cómo se realiza el paso de parámetros a funciones.
 
-##1. Formato tipico de un programa en C
+## 1. Formato tipico de un programa en C
 En su forma mas basica un programa en C tiene la siguiente estructura:
 
 ```C
@@ -65,21 +65,16 @@ int main(int argc, char *argv[])
 }
 
 ```
-##1. Tipos de Datos
-
-
-Lenguaje java --> https://goo.gl/kKWUEg
-
-
-
-Lenguaje C --> https://goo.gl/9CKdbC
-
-
-
-https://www.geeksforgeeks.org/data-types-in-c/
-
-
-
+A modo de repaso, los comandos se muestran los comandos empleados para compilar y correr el programa en C:
+```
+[user@cluster test4]$ gcc -Wall hello.c -o hello.out
+[user@cluster test4]$ ls
+hello.c  hello.out
+[user@cluster test4]$ ./hello.out
+Hello, World
+```
+## 2. Tipos de Datos
+Los tipos de datos básicos incorporados en C son enteros, reales y carácter. En la siguiente tabla se resumen estos:
 
 | Tipo de dato                                | Tamaño (en bytes) | Rango                     | Especificador de formato |
 |---------------------------------------------|-------------------|---------------------------|--------------------------|
@@ -97,6 +92,9 @@ https://www.geeksforgeeks.org/data-types-in-c/
 | double                                      | 8                 |                           | %lf                      |
 | long double                                 | 12                |                           | %Lf                      |
 
+El manejo con este tipo de datos es muy similar al que se hace en java. Cabe resaltar que de los tipos de datos enteros, el tipo **char** se utiliza para representar caracteres de modo que las constantes tipo **char** pueden ser:
+1. Pueden ser caracteres encerrados entre comillas ('A', 'b', 'p') asociados a un valor ascii.
+2. Caracteres no imprimibles (tabulación, avance de página) los cuales se representan con secuencias de escape ('\n', '\t'). La siguiente tabla muestra algunos de estos:
 
 | Caracter de escape                               | Singnificado | Codigo ASCII                     |
 |---------------------------------------------|-------------------|---------------------------|
@@ -115,9 +113,80 @@ https://www.geeksforgeeks.org/data-types-in-c/
 | \Xnn                          | Numero hexadecimal              |            |
 | \0                          | Caracter nulo o terminacion de cadena              |           |
 
+3. Variables 
+Una declaración indica el tipo de variable y le sirve al compilador para determinar la cantidad de memoria requerida para almacenar la variable deseada. El formato básico para declarar una variable es:
+```C
+tipo var1, var2, ...;
+```
+Si la declaración produce también un almacenamiento (inicializacion), entonces es una definición.
+```C
+tipo var = valor inicial;
+```
+**Nota**: Todas las variables en C se declaran o definen antes de ser utilizadas, de lo contrario el compilador arrojara error.
+
+#### Ejemplo:
+A continuacion se muestran varias declaraciones de variables, note que la forma es similar a la empleada en java:
+```C
+int i, j, k;
+float length, height;
+char midinit;
+float total = 16.78;
+int a = 1, b = 2;
+char ac = '@';
+const IVA = 19
+```
+**Nota**: La palabra reservada **const** permite definir determinadas variables con valores constantes que no se pueden modificar.
+
+4. Cadenas de caracteres
+Una cadena de caracteres (C string) no es mas que un arreglo de caracteres (datos primitivos tipo char). Existen varias formas de declarar cadenas de caracteres:
+1. Indicando el maximo numero de caracteres en la definición:
+```C
+char nombreCadena[TAM];
+```
+2. Inicializando la cadena de caracteres de modo que el compilador pueda deducir su tamaño:
+```C
+char nombreCadena[] = "Contenido_de_la_cadena";
+```
+3. Definiendo el tamaño e inicializando:
+```C
+char nombreCadena[TAM] = "Contenido_de_la_cadena";
+```
+El caracter NULL (\0) es colocado al final de la cadena para marcar el final de la cadena.
+
+#### Ejemplo
+1. Declarar una cadena llamada temp de 5 bytes cuyo contenido inicial sea *Hot*:
+
+```C
+char temp[5] = "Hot";
+```
+El resultado sera el siguiente:
+
+| 'H' | 'o' | 't' | '\0' |   |
+|-----|-----|-----|------|---|
+
+Como punto a resaltar, el programador debe asegurarse que la cadena de caracteres sea lo bastante grande para el uso deseado. Vemos que **temp** mantiene hasta 4 caracteres mas el NULL (\0). 
+
+2. Se tiene la siguientes declaraciones:
+```C
+char s1[6];
+char s2[5] = "Hola";
+char s3[] = "que mas\n\pues";
+```
+Responda las siguientes preguntas:
+* ¿Cual es el tamaño de cada una de las cadenas?
+* ¿Cual es el contenido almacenado en cada una?
+
+Si lo ve necesario puede ayudarse del código que se encuentra en siguiente [pagina](https://goo.gl/R4rprK)
 
 
 
+
+
+
+
+es almacenado como un arreglo de caracteres
+
+https://www.geeksforgeeks.org/data-types-in-c/
 
 
 
