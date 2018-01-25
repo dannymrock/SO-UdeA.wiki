@@ -101,6 +101,7 @@ El manejo de los tipos de datos en C es muy similar al que se hace en java. Cabe
 2. Caracteres no imprimibles (tabulación, avance de página) los cuales se representan con secuencias de escape ('\n', '\t'). La siguiente tabla muestra algunos de estos caracteres:
 
 <center>
+
 | Carácter de escape                               | Singnificado | Código ASCII                     |
 |---------------------------------------------|-------------------|---------------------------|
 | \a                          | Carácter de alerta (timbre)                | 7           |
@@ -117,6 +118,7 @@ El manejo de los tipos de datos en C es muy similar al que se hace en java. Cabe
 | \0nn                          | Número octal.              |            |
 | \Xnn                          | Número hexadecimal              |            |
 | \0                          | Carácter nulo o terminación de cadena              |           |
+
 </center>
 3. Variables 
 Una declaración indica el tipo de variable y le sirve al compilador para determinar la cantidad de memoria requerida para almacenar la variable deseada. El formato básico para declarar una variable es:
@@ -165,9 +167,11 @@ El carácter NULL (\0) es incluído al final de la cadena para marcar el final d
 char temp[5] = "Hot";
 ```
 El resultado sera el siguiente:
-<center>
+|    |
+|-----|
 | 'H' | 'o' | 't' | '\0' |   |
 |-----|-----|-----|------|---|
+
 </center>
 Es importante resaltar que el programador debe asegurarse que la cadena de caracteres sea lo bastante grande para el uso deseado. Vemos que **temp** mantiene hasta 4 caracteres mas el NULL (\0). 
 
