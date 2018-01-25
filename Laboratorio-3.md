@@ -178,10 +178,136 @@ Responda las siguientes preguntas:
 
 Si lo ve necesario puede ayudarse del código que se encuentra en siguiente [página](https://goo.gl/R4rprK)
 
-## 4. Sentencias de Control
-Las Instrucciones de control en C son similares a las de Java.
+## 4. Entrada y salida estándar
 
-## 5. Entrada y salida estándar
+## 5. Sentencias de Control
+Las Instrucciones de control en C son similares a las de Java. A continuación se describe la estructura y se muestan algunos ejemplos:
+
+### Estructura condicional 
+#### Estructura if/else if/else
+```C
+if(condicion1) {
+  instrucciones_condicion_1_verdadero;
+  ...
+}
+else if(condicion2) {
+  instrucciones_condicion_2_verdadero;
+  ...
+}
+...
+else if(condicion_N) {
+  instrucciones_condicion_N_verdadero:
+  ...
+}
+else {
+  instrucciones_caso_falso;
+  ...
+}
+```
+#### Ejemplo
+Se tiene la siguiente tabla en la cual se muestra el equivalente entre números y letras para la calificación de notas en una guardería. Realizar un algoritmo en C que tomando como base dicha tabla y como entrada las notas, imprima la nota en letras correspondiente.
+
+| Rango                               | Nota | 
+|---------------------------------------------|-------------------|
+| nota >= 4.5                          | E              | 
+| 4.0 <= nota < 4.5                          | B+              | 
+| 3.5 <= nota < 4.0                          | B              | 
+| 3.0 <= nota < 3.5                          | B-              | 
+| nota < 3                          | I             | 
+
+Una muestra de la salida del programa se muestra a continuación:
+```
+Introduzca la nota que saco el pelao: 3.2
+La nota es: -B
+```
+A continuación se muestra el código solución:
+```C
+/*
+ * Name         : ejemploX.c
+ * Author       : SO UdeA
+ * Description  : Ejercicio que calcula la nota en letras de un estudiante
+ * Compilation  : gcc -Wall ejemploX.c -o ejemploX
+ * Execution    : ./ejemploX
+*/
+#include <stdio.h>
+
+int main() {
+  float nota;
+  printf("Introduzca la nota que saco el pelao: ");
+  scanf("%f",&nota);
+  /* Implementacion con if anidados */
+  if(nota >= 4.5) {
+    // nota >= 4.5 --> E
+	printf("La nota es: E\n");
+  }
+  else if(nota >= 4.0) {
+    // nota < 4.5 y nota >= 4.0 --> 4 <= nota < 4.5 --> B+
+	printf("La nota es: B+\n");
+  }
+  else if(nota >= 3.5) {
+	// nota < 4.0 y nota >= 3.5 --> 3.5 <= nota < 4 --> B
+	printf("La nota es: B\n");
+  }
+  else if(nota >= 3.0) {
+	// nota < 3.5 y nota >= 3.0 --> 3.0 <= nota < 3.5 --> B-
+	printf("La nota es: B-\n");
+  }
+  else {
+	// nota < 3.0
+	printf("La nota es: I\n");
+  }
+  return 0;
+}
+```
+Compile y corra el programa.
+
+#### Estructura switch
+```C
+switch(selector) {
+  case valor_1:
+    instrucciones_1;
+    ...
+    break;
+  case valor_2:
+    instrucciones_2;
+    ...
+    break;
+  case valor_N:
+    instrucciones_N;
+    ...
+    break;
+  default:
+    instrucciones_default;
+    ...
+    break;
+}
+```
+#### Ejemplo
+En la siguiente tabla se muestran las categorías a las que pertenecen los signos del zodíaco:
+
+| Rango                               | Nota | 
+|---------------------------------------------|-------------------|
+| Aries                       | Fuego              | 
+| Tauro                          | Tierra              | 
+| Géminis                          | Agua              | 
+| Cáncer                          | Aire              | 
+| Leo                          | Fuego             | 
+| Virgo                          | Tierra             | 
+| Libra                         | Aire            | 
+| Escorpio                          | Agua             | 
+| Sagitario                         | Fuego             | 
+| Capricornio                         | Tierra             |
+| Acuario                         | Aire             |
+| Piscis                        | Agua             |
+
+Se quiere escribir un programa en C que:
+1. Muestre el listado de los signos del zodiaco.
+2. Pida por teclado un número (dato entero) asociado a un signo del zodiaco.
+3. Muestre la categoría a la que pertenece el signo del zodiaco seleccionado.
+
+**Nota**: Si el numero introducido por el usuario, no está asociado a ningún signo del zodiaco, se mostrara
+el mensaje: **"ERROR: <numero> no está asociado a ningún signo"**. Hacer este problema usando la sentencia switch.
+
 
 ## 6. Funciones
 
