@@ -50,6 +50,11 @@ int main(int argc, char *argv[])
 
 ```
 
+https://www.geeksforgeeks.org/data-types-in-c/
+
+
+
+
 | Tipo de dato                                | Tamaño (en bytes) | Rango                     | Especificador de formato |
 |---------------------------------------------|-------------------|---------------------------|--------------------------|
 | short (short int)                           | 2                 | -32768 to 32767           | %hd                      |
@@ -65,3 +70,31 @@ int main(int argc, char *argv[])
 | float                                       | 4                 |                           | %f                       |
 | double                                      | 8                 |                           | %lf                      |
 | long double                                 | 12                |                           | %Lf                      |
+
+
+| Caracter de escape                               | Singnificado | Codigo ASCII                     |
+|---------------------------------------------|-------------------|---------------------------|
+| \a                          | Caracter de alerta (timbre)                | 7           |
+| \b                          | Retroceso de espacio                | 8           |
+| \f                         | Avance de pagina               | 12           |
+| \n                          | Nueva linea                | 10           |
+| \r                          | Retorno de carro                | 13           |
+| \t                          | Tabulacion horizontal                | 9           |
+| \v                          | Tabulacion vertical                | 11           |
+| \\                          | Backslash ( \ ).              | 92           |
+| \?                          | Interrogacion ( ? ).              | 63           |
+| \'                          | Comilla sencilla ( ' ).              | 39           |
+| \"                          | Comillas dobles.              | 34           |
+| \0nn                          | Numero octal.              |            |
+| \Xnn                          | Numero hexadecimal              |            |
+| \0                          | Caracter nulo o terminacion de cadena              |           |
+
+
+
+
+
+
+
+
+
+
