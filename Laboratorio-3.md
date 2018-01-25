@@ -1,16 +1,16 @@
-# Introduccion al lenguaje C
+# Introducción al lenguaje C
 
 > **Objetivos**
 > * Conocer las generalidades del lenguaje de programación C.
 > * Conocer la estructura de un programa en C.
 > * Introducir el uso de las funciones y establecer cómo se realiza el paso de parámetros a funciones.
 
-## 1. Formato tipico de un programa en C
-En su forma mas basica un programa en C tiene la siguiente estructura:
+## 1. Formato típico de un programa en C
+En su forma mas básica un programa en C tiene la siguiente estructura:
 
 ```C
 /** Directivas del preprocesador */
-// Librerias 
+// Librerías 
 #include <libreriaSistema>
 #include "libreriaUsuario"
 
@@ -22,7 +22,7 @@ tipo1 varG1_1, varG2_1, ...;
 tipo2 varG1_2, varG2_2, ...;
 ...
 
-/* Funcion principal (Primera en ser llamada)*/
+/* Función principal (Primera en ser llamada)*/
 int main(int argc, char *argv[]) {
   /** Variables locales */
   tipo1 varL1_1, varL2_1, ...;
@@ -30,20 +30,20 @@ int main(int argc, char *argv[]) {
   ...
   /** Instrucciones */
   ...
-  codigo
+  código
   ...
   return 0;
 }
 ```
-Como se puede notar, la forma es similar que la que se emplea en cualquier otro lenguaje. A continuacion se va a mostrar con un breve ejemplo un caso de aplicacion de la plantilla anterior.
+Como se puede notar, la forma es similar a la que se emplea en cualquier otro lenguaje. A continuación se muestra, con un breve ejemplo, un caso de aplicación de la plantilla anterior.
 
 #### Ejemplo:
 Hacer un programa que despliegue **Hello world** en pantalla:
 1. Empleando java
 2. Empleando C
 
-**Solucion**
-1. **Empleando java**: a continuacion se muestra el codigo solucion en java:
+**Solución**
+1. **Empleando java**: a continuación se muestra el código solución en java:
 
 ```java
 public class Hello {
@@ -52,9 +52,9 @@ public class Hello {
     }
 }
 ```
-En [Solucion java](https://goo.gl/kKWUEg) se encuentra el codigo anterior online anteriormente mostrado
+En [Solución java](https://goo.gl/kKWUEg) se encuentra el código anterior online anteriormente mostrado
 
-2. **Empleando C**: en el enlace [solucion en C](https://goo.gl/9CKdbC) esta el codigo C que implementa lo solicitado:
+2. **Empleando C**: en el enlace [solución en C](https://goo.gl/9CKdbC) esta el código C que implementa lo solicitado:
 ```C
 #include <stdio.h>
 
@@ -65,7 +65,7 @@ int main(int argc, char *argv[])
 }
 
 ```
-A modo de repaso, los comandos se muestran los comandos empleados para compilar y correr el programa en C:
+A modo de repaso, se muestran los comandos empleados para compilar y ejecutar el programa en C:
 ```
 [user@cluster test4]$ gcc -Wall hello.c -o hello.out
 [user@cluster test4]$ ls
@@ -74,7 +74,7 @@ hello.c  hello.out
 Hello, World
 ```
 ## 2. Tipos de Datos
-Los tipos de datos básicos incorporados en C son enteros, reales y carácter. En la siguiente tabla se resumen estos:
+Los tipos de datos básicos incorporados en C son enteros, reales y carácter. En la siguiente tabla se resumen éstos:
 
 | Tipo de dato                                | Tamaño (en bytes) | Rango                     | Especificador de formato |
 |---------------------------------------------|-------------------|---------------------------|--------------------------|
@@ -92,40 +92,40 @@ Los tipos de datos básicos incorporados en C son enteros, reales y carácter. E
 | double                                      | 8                 |                           | %lf                      |
 | long double                                 | 12                |                           | %Lf                      |
 
-El manejo con este tipo de datos es muy similar al que se hace en java. Cabe resaltar que de los tipos de datos enteros, el tipo **char** se utiliza para representar caracteres de modo que las constantes tipo **char** pueden ser:
-1. Pueden ser caracteres encerrados entre comillas ('A', 'b', 'p') asociados a un valor ascii.
-2. Caracteres no imprimibles (tabulación, avance de página) los cuales se representan con secuencias de escape ('\n', '\t'). La siguiente tabla muestra algunos de estos:
+El manejo de los tipos de datos en C es muy similar al que se hace en java. Cabe resaltar que de los tipos de datos enteros, el tipo **char** se utiliza para representar caracteres de modo que las constantes tipo **char** pueden ser:
+1. Caracteres encerrados entre comillas ('A', 'b', 'p') asociados a un valor ascii.
+2. Caracteres no imprimibles (tabulación, avance de página) los cuales se representan con secuencias de escape ('\n', '\t'). La siguiente tabla muestra algunos de estos caracteres:
 
-| Caracter de escape                               | Singnificado | Codigo ASCII                     |
+| Carácter de escape                               | Singnificado | Código ASCII                     |
 |---------------------------------------------|-------------------|---------------------------|
-| \a                          | Caracter de alerta (timbre)                | 7           |
+| \a                          | Carácter de alerta (timbre)                | 7           |
 | \b                          | Retroceso de espacio                | 8           |
-| \f                         | Avance de pagina               | 12           |
-| \n                          | Nueva linea                | 10           |
+| \f                         | Avance de página               | 12           |
+| \n                          | Nueva línea                | 10           |
 | \r                          | Retorno de carro                | 13           |
-| \t                          | Tabulacion horizontal                | 9           |
-| \v                          | Tabulacion vertical                | 11           |
+| \t                          | Tabulación horizontal                | 9           |
+| \v                          | Tabulación vertical                | 11           |
 | \\                          | Backslash ( \ ).              | 92           |
-| \?                          | Interrogacion ( ? ).              | 63           |
+| \?                          | Interrogación ( ? ).              | 63           |
 | \'                          | Comilla sencilla ( ' ).              | 39           |
 | \"                          | Comillas dobles.              | 34           |
-| \0nn                          | Numero octal.              |            |
-| \Xnn                          | Numero hexadecimal              |            |
-| \0                          | Caracter nulo o terminacion de cadena              |           |
+| \0nn                          | Número octal.              |            |
+| \Xnn                          | Número hexadecimal              |            |
+| \0                          | Carácter nulo o terminación de cadena              |           |
 
 3. Variables 
 Una declaración indica el tipo de variable y le sirve al compilador para determinar la cantidad de memoria requerida para almacenar la variable deseada. El formato básico para declarar una variable es:
 ```C
 tipo var1, var2, ...;
 ```
-Si la declaración produce también un almacenamiento (inicializacion), entonces es una definición.
+Si la declaración produce también un almacenamiento (inicialización), entonces es una definición.
 ```C
 tipo var = valor inicial;
 ```
-**Nota**: Todas las variables en C se declaran o definen antes de ser utilizadas, de lo contrario el compilador arrojara error.
+**Nota**: Todas las variables en C se declaran o definen antes de ser utilizadas, de lo contrario el compilador arrojará un error.
 
 #### Ejemplo:
-A continuacion se muestran varias declaraciones de variables, note que la forma es similar a la empleada en java:
+A continuación se muestran varias declaraciones de variables, note que la forma es similar a la empleada en java:
 ```C
 int i, j, k;
 float length, height;
@@ -137,13 +137,13 @@ const IVA = 19
 ```
 **Nota**: La palabra reservada **const** permite definir determinadas variables con valores constantes que no se pueden modificar.
 
-4. Cadenas de caracteres
-Una cadena de caracteres (C string) no es mas que un arreglo de caracteres (datos primitivos tipo char). Existen varias formas de declarar cadenas de caracteres:
-1. Indicando el maximo numero de caracteres en la definición:
+4. Cadenas de carácteres
+Una cadena de carácteres (C string) no es mas que un arreglo de carácteres (datos primitivos tipo char). Existen varias formas de declarar cadenas de carácteres:
+1. Indicando el máximo número de carácteres en la definición:
 ```C
 char nombreCadena[TAM];
 ```
-2. Inicializando la cadena de caracteres de modo que el compilador pueda deducir su tamaño:
+2. Inicializando la cadena de carácteres de modo que el compilador pueda deducir su tamaño:
 ```C
 char nombreCadena[] = "Contenido_de_la_cadena";
 ```
@@ -151,7 +151,7 @@ char nombreCadena[] = "Contenido_de_la_cadena";
 ```C
 char nombreCadena[TAM] = "Contenido_de_la_cadena";
 ```
-El caracter NULL (\0) es colocado al final de la cadena para marcar el final de la cadena.
+El carácter NULL (\0) es incluído al final de la cadena para marcar el final de la cadena.
 
 #### Ejemplo
 1. Declarar una cadena llamada temp de 5 bytes cuyo contenido inicial sea *Hot*:
@@ -164,7 +164,7 @@ El resultado sera el siguiente:
 | 'H' | 'o' | 't' | '\0' |   |
 |-----|-----|-----|------|---|
 
-Como punto a resaltar, el programador debe asegurarse que la cadena de caracteres sea lo bastante grande para el uso deseado. Vemos que **temp** mantiene hasta 4 caracteres mas el NULL (\0). 
+Es importante resaltar que el programador debe asegurarse que la cadena de caracteres sea lo bastante grande para el uso deseado. Vemos que **temp** mantiene hasta 4 caracteres mas el NULL (\0). 
 
 2. Se tiene la siguientes declaraciones:
 ```C
@@ -173,10 +173,10 @@ char s2[5] = "Hola";
 char s3[] = "que mas\n\pues";
 ```
 Responda las siguientes preguntas:
-* ¿Cual es el tamaño de cada una de las cadenas?
-* ¿Cual es el contenido almacenado en cada una?
+* ¿Cuál es el tamaño de cada una de las cadenas?
+* ¿Cuál es el contenido almacenado en cada una?
 
-Si lo ve necesario puede ayudarse del código que se encuentra en siguiente [pagina](https://goo.gl/R4rprK)
+Si lo ve necesario puede ayudarse del código que se encuentra en siguiente [página](https://goo.gl/R4rprK)
 
 ## 4. Sentencias de Control
 Las Instrucciones de control en C son similares a las de Java.
@@ -187,7 +187,7 @@ Las Instrucciones de control en C son similares a las de Java.
 
 
 
-es almacenado como un arreglo de caracteres
+es almacenado como un arreglo de carácteres
 
 https://www.geeksforgeeks.org/data-types-in-c/
 
