@@ -40,7 +40,7 @@ Figura XX3
 
 3. **Editar el archivo fuente**: Una vez abierto el editor, se codifica el programa y se guarda en la ruta deseada (para este ejemplo **/home/tigarto/Documents/LabSO**), el nombre de este debe tener extensión **.c**. Para ello codifique el siguiente código fuente y guardelo con el nombre de **ejemplo1.c**:
 
-```
+```C
 /* ejemplo1.c
  * Author - Sistemas Operativos UdeA
  * Purpose - Ejemplo de bienvenida
@@ -98,7 +98,7 @@ Figura XXX
 
 ### 2.2. Ejercicio de refuerzo
 1. En el editor de textos (ojala vi o emacs) codifique el siguiente código fuente:
-``` 
+```C 
 #include <stdio.h>
 
 int main()
@@ -128,7 +128,7 @@ En las seccion anterior, se llegó a la obtención del ejecutable directamente m
 ### 3.1. Pasos iniciales
 Codifique el siguiente programa empleando el editor de textos de su elección:
 
-```
+```C
 #include <stdio.h>
 
 #define TEST "Hello world!!!\n"
