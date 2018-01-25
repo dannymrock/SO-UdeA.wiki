@@ -76,6 +76,8 @@ Hello, World
 ## 2. Tipos de Datos
 Los tipos de datos básicos incorporados en C son enteros, reales y carácter. En la siguiente tabla se resumen éstos:
 
+<center>
+
 | Tipo de dato                                | Tamaño (en bytes) | Rango                     | Especificador de formato |
 |---------------------------------------------|-------------------|---------------------------|--------------------------|
 | short (short int)                           | 2                 | -32768 to 32767           | %hd                      |
@@ -92,10 +94,13 @@ Los tipos de datos básicos incorporados en C son enteros, reales y carácter. E
 | double                                      | 8                 |                           | %lf                      |
 | long double                                 | 12                |                           | %Lf                      |
 
+</center>
+
 El manejo de los tipos de datos en C es muy similar al que se hace en java. Cabe resaltar que de los tipos de datos enteros, el tipo **char** se utiliza para representar caracteres de modo que las constantes tipo **char** pueden ser:
 1. Caracteres encerrados entre comillas ('A', 'b', 'p') asociados a un valor ascii.
 2. Caracteres no imprimibles (tabulación, avance de página) los cuales se representan con secuencias de escape ('\n', '\t'). La siguiente tabla muestra algunos de estos caracteres:
 
+<center>
 | Carácter de escape                               | Singnificado | Código ASCII                     |
 |---------------------------------------------|-------------------|---------------------------|
 | \a                          | Carácter de alerta (timbre)                | 7           |
@@ -112,7 +117,7 @@ El manejo de los tipos de datos en C es muy similar al que se hace en java. Cabe
 | \0nn                          | Número octal.              |            |
 | \Xnn                          | Número hexadecimal              |            |
 | \0                          | Carácter nulo o terminación de cadena              |           |
-
+</center>
 3. Variables 
 Una declaración indica el tipo de variable y le sirve al compilador para determinar la cantidad de memoria requerida para almacenar la variable deseada. El formato básico para declarar una variable es:
 ```C
@@ -160,10 +165,10 @@ El carácter NULL (\0) es incluído al final de la cadena para marcar el final d
 char temp[5] = "Hot";
 ```
 El resultado sera el siguiente:
-
+<center>
 | 'H' | 'o' | 't' | '\0' |   |
 |-----|-----|-----|------|---|
-
+</center>
 Es importante resaltar que el programador debe asegurarse que la cadena de caracteres sea lo bastante grande para el uso deseado. Vemos que **temp** mantiene hasta 4 caracteres mas el NULL (\0). 
 
 2. Se tiene la siguientes declaraciones:
@@ -178,7 +183,25 @@ Responda las siguientes preguntas:
 
 Si lo ve necesario puede ayudarse del código que se encuentra en siguiente [página](https://goo.gl/R4rprK)
 
+Finalmente, cuando el especificador de formato asociado a una cadena de caracteres es: **%s**, su uso sera explicado posteriormente con mas detalle.
+
 ## 4. Entrada y salida estándar
+En C la entrada y salida de texto se abstraen como streams o flujos de caracteres, no importa de dónde se origine el flujo o hacia a donde se dirija. Un flujo de texto, es una secuencia de caracteres dividida en líneas; cada línea consiste de cero o más caracteres seguidos por un carácter de nueva línea.
+
+Para el correcto funcionamiento de la entrada y salida en C, y dado que las funciones de E/S, estructuras de datos usadas por esas funciones, etc., se encuentran declaradas en el archivo de cabecera <stdio.h>, es necesario incluir dicho archivo, mediante la directiva del preprocesador #include, para que la E/S funcione correctamente, pues en caso contrario, puede funcionar de forma incorrecta, e incluso, puede llegar a dar errores de compilación.
+
+La biblioteca stdio.h provee un conjunto de funciones para leer y escribir desde la consola. A continuación veremos algunas:
+
+#### Funcion printf
+
+La forma de la función se muestra a continuacion:
+
+```C
+int printf(const char *format[,argumento,...]);
+```
+La función ```printf()``` se usa para escribir cualquier tipo de dato a la pantalla. Se conoce como salida formateada, convierte, formatea, e imprime sus argumentos ```(arg1, arg2, ...)``` en la salida estándar utilizando el formato establecido en la cadena **format**.
+
+
 
 ## 5. Sentencias de Control
 Las Instrucciones de control en C son similares a las de Java. A continuación se describe la estructura y se muestan algunos ejemplos:
