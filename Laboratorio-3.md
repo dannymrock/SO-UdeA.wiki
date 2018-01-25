@@ -358,20 +358,20 @@ int main() {
 	    printf("Su signo es categoria fuego\n");
 		break;
 	  case TAURO:
-      case VIRGO:	  
-	  case CAPRICORNIO:
+          case VIRGO:	  
+          case CAPRICORNIO:
 	    printf("Su signo es categoria tierra\n");
-		break;
+	    break;
 	  case GEMINIS:
-      case ESCORPIO:	  
+          case ESCORPIO:	  
 	  case PISCIS:
 	    printf("Su signo es categoria agua\n");
-		break;
+	    break;
 	  case CANCER:
-      case LIBRA:	  
+          case LIBRA:	  
 	  case ACUARIO:
 	    printf("Su signo es categoria aire\n");
-		break;
+	    break;
 	  default:
 	    printf("\"ERROR\": no está asociado a ningún signo");
   }
