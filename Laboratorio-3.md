@@ -178,12 +178,12 @@ Responda las siguientes preguntas:
 
 Si lo ve necesario puede ayudarse del código que se encuentra en siguiente [pagina](https://goo.gl/R4rprK)
 
-4. Sentencias de Control
+## 4. Sentencias de Control
 Las Instrucciones de control en C son similares a las de Java.
 
-5. Entrada y salida estándar
+## 5. Entrada y salida estándar
 
-6. Funciones
+## 6. Funciones
 
 
 
