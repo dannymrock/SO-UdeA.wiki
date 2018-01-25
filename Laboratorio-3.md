@@ -454,6 +454,42 @@ int main() {
   return 0;
 }
 ```
+#### 5.2.3. Estructura do-while
+```C
+do {
+  instrucciones;
+  ...
+} while(condicion_control);
+```
+#### Ejemplo
+Hacer un programa que solicite un numero de tal manera que si este es negativo mostrara un mensaje que diga "Numero negativo asi que suerte", y si es positivo mostrará un mensaje que diga: "Numero positivo, siga usted" y solicitara nuevamente un numero.
+```C
+/*
+ * Name         : ejemploX.c
+ * Author       : SO UdeA
+ * Description  : Ejercicio que suma una numero determinado de numeros enteros hasta que el usuario ingresa 9999
+ * Compilation  : gcc -Wall ejemploX.c -o ejemploX
+ * Execution    : ./ejemploX
+*/
+#include <stdio.h>
+
+int num; // Numero a leer
+
+int main() {
+  
+  do {
+    scanf("%d",&num); 
+    if(num >= 0) {
+      printf("Numero positivo, siga usted\n"); 
+    }
+    else {
+      printf("Numero negativo asi que suerte\n"); 
+    }
+  } while(num >= 0) {    
+  printf("\nFin del programa\n");
+  return 0;
+}
+```
 
 ## 6. Funciones
 
