@@ -378,7 +378,7 @@ int main() {
 }
 ```
 ### 5.2 Ciclos
-#### 5.1.1. Estructura 
+#### 5.2.1. Estructura for
 ```C
 for(expresion_inicializacion; expresion_test; expression_modificacion){
   instrucciones;
@@ -413,6 +413,42 @@ int main() {
   for(i = 0; i < N; i++) {
     scanf("%d",&num);
     sum += num;
+  }
+  printf("\n La suma es: %d\n",num);
+  return 0;
+}
+```
+#### 5.2.2. Estructura while
+```C
+while(condicion_control){
+  instrucciones;
+  ...
+}
+```
+#### Ejemplo
+Escriba un programa que calcule e imprima el promedio de varios enteros posivos. Suponga que el último valor leído es el centinela 9999. Una secuencia típica de entrada seria:
+```
+10 8 11 7 9 9999
+```
+Que indica que el promedio de todos los valores que preceden a 9999 se va a calcular. (**Pista**: Hacer esto con un ciclo **while** dentro del cual se lean los valores a promedia, siempre y cuando la condición de que lo leído no se 9999 se cumpla).
+```C
+/*
+ * Name         : ejemploX.c
+ * Author       : SO UdeA
+ * Description  : Ejercicio que suma una numero determinado de numeros enteros hasta que el usuario ingresa 9999
+ * Compilation  : gcc -Wall ejemploX.c -o ejemploX
+ * Execution    : ./ejemploX
+*/
+#include <stdio.h>
+
+const unsigned CENTINELA = 9999;
+int main() {
+  int num; // Numero a leer
+  sum = 0; // Suma de los numeros
+  scanf("%u",&num);
+  while(num != CENTINELA) {
+    sum += num;
+    scanf("%d",&num);
   }
   printf("\n La suma es: %d\n",num);
   return 0;
