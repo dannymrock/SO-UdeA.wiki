@@ -77,6 +77,7 @@ Hello, World
 Los tipos de datos básicos incorporados en C son enteros, reales y carácter. En la siguiente tabla se resumen éstos:
 
 **Tabla 1**. Tipos de datos primitivos en C
+
 | Tipo de dato                                | Tamaño (en bytes) | Rango                     | Especificador de formato |
 |---------------------------------------------|-------------------|---------------------------|--------------------------|
 | short (short int)                           | 2                 | -32768 to 32767           | %hd                      |
@@ -100,6 +101,7 @@ El manejo de los tipos de datos en C es muy similar al que se hace en java. Cabe
 
 
 **Tabla 2**. Secuencias de escape en C
+
 | Carácter de escape                               | Singnificado | Código ASCII                     |
 |---------------------------------------------|-------------------|---------------------------|
 | \a                          | Carácter de alerta (timbre)                | 7           |
@@ -255,10 +257,12 @@ La salida formateada permite un mayor control de la apariencia de la salida en p
 El comportamiendo del especificador dependerá del tipo de dato tal y como se resume en la siguiente tabla:
 
 * **Tipos de datos char y enteros**
+
 |Especificador de formato  | Tipo de dato |
 |----------------|--------------------------|
-| %<alineamiento><ancho>c| char   |
-| %<alineamiento><ancho>d| int |
+| %[alineamiento][ancho]c | char   |
+| %[alineamiento][ancho]d | int |
+
 En lo que respecta al alineamiento y para todos los casos cuando el simbolo es un menos (-) el alineamiento sera a la izquierda, por otro lado si no hay simbolo el alineamiento sera a la derecha. Tambien, si se desea colocar ceros en vez de espacios, se debe colocar un cero (0) antes del campo ancho ancho (#). Por ejemplo: %04d.
 
 3. ¿Cual es la salida en pantalla del siguiente fragmendo de codigo?
@@ -279,10 +283,12 @@ printf("%2x\n",j);
 Puede verificar el resultado consultando el siguiente [enlace](https://goo.gl/fYDXkX)
 
 * **Datos reales**
+
 |Especificador de formato  | Tipo de dato | Ejemplo | Resultado |
 |----------------|--------------------------|----|---|
-| %<alineamiento><field_width>.<decimal_places>f| float   | printf("%10.4f",4.0/3.0)|----1.3333|
-| %<alineamiento><field_width>.<decimal_places>e| float   | printf("%10.4e",4.0/3.0)|_1.333e+10|
+| %[alineamiento][field_width].[decimal_places]f| float   | printf("%10.4f",4.0/3.0)|----1.3333|
+| %[alineamiento][field_width].[decimal_places]e| float   | printf("%10.4e",4.0/3.0)|_1.333e+10[
+
 3. ¿Cual es la salida en pantalla del siguiente fragmendo de codigo?
 
 ```C
@@ -299,10 +305,13 @@ printf("%.20f\n",y);
 printf("%20.4e\n",y);
 ```
 Puede verificar el resultado consultando el siguiente [enlace](https://goo.gl/qM9AXy)
+
 * **Cadenas de caracteres**
+
 |Especificador de formato  | Tipo de dato | Ejemplo | Resultado |
 |----------------|--------------------------|----|---|
-| %<alineamiento><field_width>.<maximum_number_of_characters_printed>s| char[]   | printf("3.4s\n","Sheridan")|Sher|
+| %[alineamiento][field_width].[maximum_number_of_characters_printed]s| char[]   | printf("%3.4s\n","Sheridan")|Sher|
+
 4. ¿Cual es la salida en pantalla del siguiente fragmendo de codigo?
 ```C
 char s[]="an evil presence";
