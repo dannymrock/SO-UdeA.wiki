@@ -76,8 +76,7 @@ Hello, World
 ## 2. Tipos de Datos
 Los tipos de datos básicos incorporados en C son enteros, reales y carácter. En la siguiente tabla se resumen éstos:
 
-<center>
-
+**Tabla 1**. Tipos de datos primitivos en C
 | Tipo de dato                                | Tamaño (en bytes) | Rango                     | Especificador de formato |
 |---------------------------------------------|-------------------|---------------------------|--------------------------|
 | short (short int)                           | 2                 | -32768 to 32767           | %hd                      |
@@ -94,14 +93,13 @@ Los tipos de datos básicos incorporados en C son enteros, reales y carácter. E
 | double                                      | 8                 |                           | %lf                      |
 | long double                                 | 12                |                           | %Lf                      |
 
-</center>
 
 El manejo de los tipos de datos en C es muy similar al que se hace en java. Cabe resaltar que de los tipos de datos enteros, el tipo **char** se utiliza para representar caracteres de modo que las constantes tipo **char** pueden ser:
 1. Caracteres encerrados entre comillas ('A', 'b', 'p') asociados a un valor ascii.
 2. Caracteres no imprimibles (tabulación, avance de página) los cuales se representan con secuencias de escape ('\n', '\t'). La siguiente tabla muestra algunos de estos caracteres:
 
-<center>
 
+**Tabla 2**. Secuencias de escape en C
 | Carácter de escape                               | Singnificado | Código ASCII                     |
 |---------------------------------------------|-------------------|---------------------------|
 | \a                          | Carácter de alerta (timbre)                | 7           |
@@ -119,7 +117,7 @@ El manejo de los tipos de datos en C es muy similar al que se hace en java. Cabe
 | \Xnn                          | Número hexadecimal              |            |
 | \0                          | Carácter nulo o terminación de cadena              |           |
 
-</center>
+
 3. Variables 
 Una declaración indica el tipo de variable y le sirve al compilador para determinar la cantidad de memoria requerida para almacenar la variable deseada. El formato básico para declarar una variable es:
 ```C
@@ -167,8 +165,8 @@ El carácter NULL (\0) es incluído al final de la cadena para marcar el final d
 char temp[5] = "Hot";
 ```
 El resultado sera el siguiente:
-|    |
-|-----|
+
+
 | 'H' | 'o' | 't' | '\0' |   |
 |-----|-----|-----|------|---|
 
@@ -203,8 +201,122 @@ La forma de la función se muestra a continuacion:
 ```C
 int printf(const char *format[,argumento,...]);
 ```
-La función ```printf()``` se usa para escribir cualquier tipo de dato a la pantalla. Se conoce como salida formateada, convierte, formatea, e imprime sus argumentos ```(arg1, arg2, ...)``` en la salida estándar utilizando el formato establecido en la cadena **format**.
+La función ```printf()``` se usa para escribir cualquier tipo de dato a la pantalla. Se conoce como salida formateada, convierte, formatea, e imprime sus argumentos ```(arg1, arg2, ...)``` en la salida estándar utilizando el formato establecido (ver en la tabla 1 la columna **especificador de formato** asociada a cada tipo de dato) en la cadena **format**. (Para informacion adicional puede consultar el siguiente [link](http://c.conclase.net/librerias/?ansifun=printf#inicio))
 
+####
+Ejemplo:
+1. ¿Cual es la salida en pantalla del siguiente fragmendo de codigo?
+```C
+printf("Color %s, Number %d, Float %5.2f\n", "red", 12345, 3.14);
+```
+En el siguiente [enlace](https://goo.gl/3c5mcH) puede comprobar el resultado. Notará que la parte asociada a especificador de formato se reemplaza por el respectivo valor asociado a la variable o constante. Recuerde, los especificadores de formato están precedidos por el signo %, y dicen a la función que tipo de datos van a ser impresos a continuación. A modo de recorderis los especificadores de formato válidos mas comunes se vuelven a colocar en la siguiente tabla:
+
+|Especificador de formato  | Tipo de dato |
+|----------------|--------------------------|
+| %d                         |int   |
+| %c                         |char   |
+| %s                         |char[] (cadena de caracteres)   |
+| %f                         |float   |
+| %lf                         |double   |
+| %e                         |float (El resultado se muestra en notacion exponencial)   |
+| %u                         |unsigned   |
+| %o                         |unsigned (el resultado se muestra en formato octal)   |
+| %x                         |unsigned (el resultado se muestra en formato hexadecimal)   |
+
+2. ¿Cual es la salida en pantalla del siguiente fragmendo de codigo?
+```C
+printf("ABC");
+printf("\n");
+printf("---\n");
+printf("%d\n",5);
+printf("---\n");
+printf("%c %c %c\n",'A','B','C');
+printf("---\n");
+printf("From sea ");
+printf("to shining ");
+printf("C\n");
+printf("---\n");
+float leg1 = 200.3, leg2 = 357.4;
+printf("If was %f miles\n", leg1 + leg2);
+printf("---\n");
+int num1 = 10, num2 = 33;
+printf("%d\t%d\n", num1, num2);
+printf("---\n");
+float big = 11e+23;
+printf("%e\n", big);
+printf("---\n");
+printf("%c\n",'?');
+printf("%d\n",'?');
+printf("---\n");
+```
+Puede verificar el resultado consultando el siguiente [enlace](https://goo.gl/MkQe9X)
+
+La salida formateada permite un mayor control de la apariencia de la salida en pantalla, ya que es posible controlar que tantas columnas serán usadas a la salida del contenido de una variable particular al especificar el campo ancho (#).
+El comportamiendo del especificador dependerá del tipo de dato tal y como se resume en la siguiente tabla:
+
+* **Tipos de datos char y enteros**
+|Especificador de formato  | Tipo de dato |
+|----------------|--------------------------|
+| %<alineamiento><ancho>c| char   |
+| %<alineamiento><ancho>d| int |
+En lo que respecta al alineamiento y para todos los casos cuando el simbolo es un menos (-) el alineamiento sera a la izquierda, por otro lado si no hay simbolo el alineamiento sera a la derecha. Tambien, si se desea colocar ceros en vez de espacios, se debe colocar un cero (0) antes del campo ancho ancho (#). Por ejemplo: %04d.
+
+3. ¿Cual es la salida en pantalla del siguiente fragmendo de codigo?
+```C
+char lett='w';
+int i=1,j=29;
+printf("%c\n",lett);
+printf("%4c\n",lett);
+printf("%-3c\n\n",lett);
+printf("%d\n",i);
+printf("%d\n",j);
+printf("%10d\n",j);
+printf("%010d\n",j);
+printf("%-010d\n",j);
+printf("%2o\n",j);
+printf("%2x\n",j);
+```
+Puede verificar el resultado consultando el siguiente [enlace](https://goo.gl/fYDXkX)
+
+* **Datos reales**
+|Especificador de formato  | Tipo de dato | Ejemplo | Resultado |
+|----------------|--------------------------|----|---|
+| %<alineamiento><field_width>.<decimal_places>f| float   | printf("%10.4f",4.0/3.0)|----1.3333|
+| %<alineamiento><field_width>.<decimal_places>e| float   | printf("%10.4e",4.0/3.0)|_1.333e+10|
+3. ¿Cual es la salida en pantalla del siguiente fragmendo de codigo?
+
+```C
+float x=333.123456;
+double y=333.1234567890123456;
+printf("%f\n",x);
+printf("%.1f\n",x);
+printf("%20.3f\n",x);
+printf("%-20.3f\n",x);
+printf("%020.3f\n",x);
+printf("%f\n",y);
+printf("%.9f\n",y);
+printf("%.20f\n",y);
+printf("%20.4e\n",y);
+```
+Puede verificar el resultado consultando el siguiente [enlace](https://goo.gl/qM9AXy)
+* **Cadenas de caracteres**
+|Especificador de formato  | Tipo de dato | Ejemplo | Resultado |
+|----------------|--------------------------|----|---|
+| %<alineamiento><field_width>.<maximum_number_of_characters_printed>s| char[]   | printf("3.4s\n","Sheridan")|Sher|
+4. ¿Cual es la salida en pantalla del siguiente fragmendo de codigo?
+```C
+char s[]="an evil presence";
+printf("%s\n",s);
+printf("%7s\n",s);
+printf("%20s\n",s);
+printf("%-20s\n",s);
+printf("%.5s\n",s);
+printf("%.12s\n",s);
+printf("%15.12s\n",s);
+printf("%-15.12s\n",s);
+printf("%3.12s\n",s);
+```
+Puede verificar el resultado consultando el siguiente [enlace](https://goo.gl/Z7de6H)
 
 
 ## 5. Sentencias de Control
