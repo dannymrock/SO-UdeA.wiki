@@ -213,6 +213,8 @@ printf("Color %s, Number %d, Float %5.2f\n", "red", 12345, 3.14);
 ```
 En el siguiente [enlace](https://goo.gl/3c5mcH) puede comprobar el resultado. Notará que la parte asociada a especificador de formato se reemplaza por el respectivo valor asociado a la variable o constante. Recuerde, los especificadores de formato están precedidos por el signo %, y dicen a la función que tipo de datos van a ser impresos a continuación. A modo de recorderis los especificadores de formato válidos mas comunes se vuelven a colocar en la siguiente tabla:
 
+**Tabla 3**. Especificadores de formato mas comunes en C
+
 |Especificador de formato  | Tipo de dato |
 |----------------|--------------------------|
 | %d                         |int   |
@@ -326,6 +328,17 @@ printf("%-15.12s\n",s);
 printf("%3.12s\n",s);
 ```
 Puede verificar el resultado consultando el siguiente [enlace](https://goo.gl/Z7de6H)
+
+#### Funcion printf
+
+La forma de la función se muestra a continuacion:
+
+```C
+int scanf(const char *format[,arg1,arg2...]);
+```
+La función ```scanf()``` se usa para leer cualquier tipo de dato predefinido desde el teclado, y convertirlo, de forma automática, al formato interno adecuado.
+Scanf lee caracteres desde el flujo de entrada estándar, los interpreta según la especificación en format, y los almacena en los argumentos. Cada argumento debe ser la dirección de la variable donde será almacenado el carácter. Retorna el número de ítems (argumentos) de entrada emparejados con éxito (salvados).
+
 
 
 ## 5. Sentencias de Control
