@@ -832,7 +832,7 @@ int main() {
 
 ## 6. Funciones
 
-
+## 7. Arreglos y matrices
 
 es almacenado como un arreglo de carácteres
 
